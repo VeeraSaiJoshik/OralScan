@@ -1,0 +1,246 @@
+{
+    "tossups": [
+        {
+            "_id": "660a2cf838190d8ac17b4467",
+            "createdAt": "2024-04-01T03:41:44.543Z",
+            "difficulty": 8,
+            "packet": {
+                "_id": "660a2cf838190d8ac17b4461",
+                "name": "07 Berkeley B + Ohio State A",
+                "number": 7
+            },
+            "set": {
+                "_id": "660a2cf538190d8ac17b4364",
+                "name": "2017 WAO II",
+                "year": 2017,
+                "standard": true
+            },
+            "question": "<b>An equation used to compare efficiencies in this technique is the Knox equation. A modification of an important equation for this technique adds dependence between terms for eddy diffusion and mass transfer, and is named for Giddings. Sephadex and sephacryl are used in one version of this technique which separates components by their (*)</b> Stokes radius. The equation “H equals A, plus B over u, plus c U” quantifies band broadening in this technique; that equation is named for van Deemter. Large values of psi are used in the “high-performance” form of this technique, which can use packed silica as the stationary phase. For 10 points, name this technique which separates compounds based on differences in their flow rate.",
+            "answer": "column <b><u>chromatography</u></b> [or <b><u>high-performance liquid chromatography</u></b> or <b><u>HPLC</u></b>; or <b><u>size-exclusion chromatography</u></b>]",
+            "updatedAt": "2025-02-08T02:21:53.996Z",
+            "category": "Science",
+            "subcategory": "Chemistry",
+            "number": 6,
+            "answer_sanitized": "column chromatography [or high-performance liquid chromatography or HPLC; or size-exclusion chromatography]",
+            "question_sanitized": "An equation used to compare efficiencies in this technique is the Knox equation. A modification of an important equation for this technique adds dependence between terms for eddy diffusion and mass transfer, and is named for Giddings. Sephadex and sephacryl are used in one version of this technique which separates components by their (*) Stokes radius. The equation \"H equals A, plus B over u, plus c U\" quantifies band broadening in this technique; that equation is named for van Deemter. Large values of psi are used in the \"high-performance\" form of this technique, which can use packed silica as the stationary phase. For 10 points, name this technique which separates compounds based on differences in their flow rate."
+        },
+        {
+            "_id": "62f2c8e7e2ddc83d7b753735",
+            "question": "<b>The extremely high motility of this species is explained by the hop-turn mechanism in which it effectively dimerizes to form a Zundel ion. This species' activity multiplies a ratio of activity coefficients for anilines in the Hammett function. This ion is isoelectronic to ammonia but has a bond angle of 113 degrees. This species' pKa is -1.74, which is the negative logarithm of (*)</b> 55.6. According to the leveling effect, the degree of dissociation of this species is the largest that can be measured in water. The concentration of this cation is equal to the square root of Kw for neutral solutions. Autoionization of water makes hydroxide and this ion. For 10 points, name this polyatomic ion produced by Arrhenius acids with formula H3O+.",
+            "answer": "<b><u>hydronium</u></b> [or <b><u>H3O</u></b>+ until it is read; prompt on <u>proton</u>s; prompt on <u>hydron</u>s; prompt on <u>oxonium</u>]",
+            "subcategory": "Chemistry",
+            "category": "Science",
+            "packet": {
+                "_id": "62f2c8e7e2ddc83d7b75372a",
+                "name": "19 - TB 1",
+                "number": 19
+            },
+            "set": {
+                "_id": "62f2c8e7e2ddc83d7b753423",
+                "name": "2019 PACE NSC",
+                "year": 2019,
+                "standard": true
+            },
+            "createdAt": "2022-08-09T20:51:51.067Z",
+            "updatedAt": "2023-04-09T06:00:05.404Z",
+            "difficulty": 5,
+            "number": 11,
+            "answer_sanitized": "hydronium [or H3O+ until it is read; prompt on protons; prompt on hydrons; prompt on oxonium]",
+            "question_sanitized": "The extremely high motility of this species is explained by the hop-turn mechanism in which it effectively dimerizes to form a Zundel ion. This species' activity multiplies a ratio of activity coefficients for anilines in the Hammett function. This ion is isoelectronic to ammonia but has a bond angle of 113 degrees. This species' pKa is -1.74, which is the negative logarithm of (*) 55.6. According to the leveling effect, the degree of dissociation of this species is the largest that can be measured in water. The concentration of this cation is equal to the square root of Kw for neutral solutions. Autoionization of water makes hydroxide and this ion. For 10 points, name this polyatomic ion produced by Arrhenius acids with formula H3O+."
+        },
+        {
+            "_id": "62d98018f67c8a6f6e0a7560",
+            "question": "<b>These elements are found at the center of compounds that come in “</b><i><b>fac</b></i><b>” and “</b><i><b>mer</b></i><b>” isomers. Ions consisting solely of these elements are ordered in one of the two spectrochemical series. A class of compounds including these elements was first accurately described by Alfred Werner. The formulas of some non-polymer compounds containing these elements are written within square brackets. (*) </b>Ligands attach to these elements to form brightly-colored coordination complexes. These elements include the vast majority of those with an incomplete <i>d</i> shell. For 10 points, name these metals in the middle of the periodic table, exemplified by iron and copper.",
+            "answer": "<b><u>transition metals</u></b> [prompt on just <u>metals</u>]",
+            "subcategory": "Chemistry",
+            "category": "Science",
+            "packet": {
+                "_id": "62d98018f67c8a6f6e0a755e",
+                "name": "01",
+                "number": 1
+            },
+            "set": {
+                "_id": "62d98018f67c8a6f6e0a755d",
+                "name": "2018 BHSAT",
+                "year": 2018,
+                "standard": true
+            },
+            "createdAt": "2022-07-21T16:34:32.103Z",
+            "updatedAt": "2024-05-13T21:57:42.814Z",
+            "difficulty": 4,
+            "number": 2,
+            "answer_sanitized": "transition metals [prompt on just metals]",
+            "question_sanitized": "These elements are found at the center of compounds that come in \"fac\" and \"mer\" isomers. Ions consisting solely of these elements are ordered in one of the two spectrochemical series. A class of compounds including these elements was first accurately described by Alfred Werner. The formulas of some non-polymer compounds containing these elements are written within square brackets. (*) Ligands attach to these elements to form brightly-colored coordination complexes. These elements include the vast majority of those with an incomplete d shell. For 10 points, name these metals in the middle of the periodic table, exemplified by iron and copper."
+        },
+        {
+            "_id": "62d98017f67c8a6f6e0a49f4",
+            "question": "<b>This quantity is inversely proportional to the wavelength at which blackbody radiation intensity is maximized, according to Wien’s Law. The radiant power of a black body equals the Stefan–Boltzmann constant times </b><i><b>this quantity</b></i> <b> raised to the fourth power. It’s not color, but the Harvard system, which groups stars into (*) </b>O, B, A, F, G, K, and M types, classifies stars based on this property. The HR diagram plots luminosity against this variable, which is much greater for blue giants than for red supergiants. This quantity is much greater in the corona than at the sun’s surface. For 10 points, name this quantity that, for the center of the sun, is approximately 15 million Kelvin.",
+            "answer": "<b><u>temperature</u></b>",
+            "subcategory": "Physics",
+            "category": "Science",
+            "packet": {
+                "_id": "62d98017f67c8a6f6e0a49f2",
+                "name": "04",
+                "number": 4
+            },
+            "set": {
+                "_id": "62d98017f67c8a6f6e0a489a",
+                "name": "2017 BHSAT",
+                "year": 2017,
+                "standard": true
+            },
+            "createdAt": "2022-07-21T16:34:31.831Z",
+            "updatedAt": "2024-05-13T21:59:32.575Z",
+            "difficulty": 4,
+            "number": 2,
+            "answer_sanitized": "temperature",
+            "question_sanitized": "This quantity is inversely proportional to the wavelength at which blackbody radiation intensity is maximized, according to Wien's Law. The radiant power of a black body equals the Stefan-Boltzmann constant times this quantity raised to the fourth power. It's not color, but the Harvard system, which groups stars into (*) O, B, A, F, G, K, and M types, classifies stars based on this property. The HR diagram plots luminosity against this variable, which is much greater for blue giants than for red supergiants. This quantity is much greater in the corona than at the sun's surface. For 10 points, name this quantity that, for the center of the sun, is approximately 15 million Kelvin."
+        },
+        {
+            "_id": "6466620aecba4f3099064de5",
+            "question": "<b>This quantity is constant when a gas is adiabatically forced through a valve. The negative of this quantity is divided by temperature-squared in the Gibbs-Helmholtz equation. For an ideal gas, the change in this quantity is equal to the constant-pressure heat capacity times the change in temperature. In a constant pressure process, this quantity is equal to the change in (*)</b> heat. This quantity is defined as the sum of internal energy and the pressure-volume product of a system. The fact that this quantity is a state function is given by Hess’s law. For 10 points, name this quantity symbolized H that represents the total heat content of a system.",
+            "answer": "<b><u>enthalpy</u></b> [prompt on <u>H</u> until it is mentioned]",
+            "category": "Science",
+            "subcategory": "Chemistry",
+            "packet": {
+                "_id": "6466620aecba4f3099064ddc",
+                "name": "04",
+                "number": 4
+            },
+            "set": {
+                "_id": "64666209ecba4f3099064d60",
+                "name": "2021 RAFT",
+                "year": 2021,
+                "standard": true
+            },
+            "createdAt": "2023-05-18T17:36:10.010Z",
+            "updatedAt": "2023-08-18T02:45:20.109Z",
+            "difficulty": 3,
+            "number": 9,
+            "answer_sanitized": "enthalpy [prompt on H until it is mentioned]",
+            "question_sanitized": "This quantity is constant when a gas is adiabatically forced through a valve. The negative of this quantity is divided by temperature-squared in the Gibbs-Helmholtz equation. For an ideal gas, the change in this quantity is equal to the constant-pressure heat capacity times the change in temperature. In a constant pressure process, this quantity is equal to the change in (*) heat. This quantity is defined as the sum of internal energy and the pressure-volume product of a system. The fact that this quantity is a state function is given by Hess's law. For 10 points, name this quantity symbolized H that represents the total heat content of a system."
+        },
+        {
+            "_id": "62e35effc080082733afc6f6",
+            "question": "<b>These proteins are found along with midasin on a branch of the AAA+ superfamily on the basis of the fact that they have all six AAA modules concatenated into a single polypeptide. One class of these proteins is divided into five subclasses, each of which is encoded by a single gene in Chlamydomonas reinhardtii; those subclasses are characterized by the presence of inner-arm or outer-arm heavy chain subunits. These proteins are responsible for (*)</b> retrograde axonal transport, and one variety of these proteins binds to a complex whose core contains Arp1. They can be divided into cytoplasmic and axonemal classes, the latter of which is found in cilia and flagella. Their direction of movement distinguishes them from a similar class of proteins, which is why they are called minus-end motors. For 10 points, name these motor proteins which move in a direction opposite to kinesins.",
+            "answer": "<b><u>dynein</u></b>s",
+            "category": "Science",
+            "subcategory": "Biology",
+            "packet": {
+                "_id": "62e35effc080082733afc6f4",
+                "name": "10",
+                "number": 2
+            },
+            "set": {
+                "_id": "62e35effc080082733afc6c7",
+                "name": "2013 Chicago Open",
+                "year": 2013,
+                "standard": true
+            },
+            "createdAt": "2022-07-29T04:15:59.378Z",
+            "updatedAt": "2023-05-20T20:17:15.373Z",
+            "difficulty": 10,
+            "number": 2,
+            "answer_sanitized": "dyneins",
+            "question_sanitized": "These proteins are found along with midasin on a branch of the AAA+ superfamily on the basis of the fact that they have all six AAA modules concatenated into a single polypeptide. One class of these proteins is divided into five subclasses, each of which is encoded by a single gene in Chlamydomonas reinhardtii; those subclasses are characterized by the presence of inner-arm or outer-arm heavy chain subunits. These proteins are responsible for (*) retrograde axonal transport, and one variety of these proteins binds to a complex whose core contains Arp1. They can be divided into cytoplasmic and axonemal classes, the latter of which is found in cilia and flagella. Their direction of movement distinguishes them from a similar class of proteins, which is why they are called minus-end motors. For 10 points, name these motor proteins which move in a direction opposite to kinesins."
+        },
+        {
+            "_id": "64046cc6de59b8af97423fac",
+            "question": "<b>Scan line artifacts are removed from the output of these instruments by scanning the target in orthogonal directions in the basket-weaving technique. In the Dicke (“dick-eh”) switching technique, gain variations are minimized in these instruments by taking differential measurements between the signal and thermal noise. When taking measurements with many of these instruments, the closure phase method removes electrical path-length errors. These instruments observe signals within the (*)</b> water hole. All components of Earth’s orientation can be accurately determined by making time difference measurements between many of these devices in VLBI. China’s FAST, also called Tianyan, is a large one of these typically-terrestrial instruments, many of which are found at the Very Large Array. These instruments often observe at the 21-centimeter line. For 10 points, name these instruments that use a dish and antenna to observe light with wavelengths larger than infrared.",
+            "answer": "<b><u>radio telescope</u></b>s [prompt on specific parts of radio telescopes before mentioned such as: radio <u>antenna</u>e or <u>dish</u>es or <u>parabolic antenna</u>e with “as a part of what larger instruments?”; prompt on <u>telescope</u>s]",
+            "subcategory": "Other Science",
+            "category": "Science",
+            "packet": {
+                "_id": "64046cc6de59b8af97423faa",
+                "name": "K_Editors_3",
+                "number": 11
+            },
+            "set": {
+                "_id": "64046cc6de59b8af97423e0f",
+                "name": "2021 Chicago Open",
+                "year": 2021,
+                "standard": true
+            },
+            "createdAt": "2023-03-05T10:19:50.842Z",
+            "updatedAt": "2023-04-09T06:00:05.592Z",
+            "difficulty": 10,
+            "alternate_subcategory": "Astronomy",
+            "number": 2,
+            "answer_sanitized": "radio telescopes [prompt on specific parts of radio telescopes before mentioned such as: radio antennae or dishes or parabolic antennae with \"as a part of what larger instruments?\"; prompt on telescopes]",
+            "question_sanitized": "Scan line artifacts are removed from the output of these instruments by scanning the target in orthogonal directions in the basket-weaving technique. In the Dicke (\"dick-eh\") switching technique, gain variations are minimized in these instruments by taking differential measurements between the signal and thermal noise. When taking measurements with many of these instruments, the closure phase method removes electrical path-length errors. These instruments observe signals within the (*) water hole. All components of Earth's orientation can be accurately determined by making time difference measurements between many of these devices in VLBI. China's FAST, also called Tianyan, is a large one of these typically-terrestrial instruments, many of which are found at the Very Large Array. These instruments often observe at the 21-centimeter line. For 10 points, name these instruments that use a dish and antenna to observe light with wavelengths larger than infrared."
+        },
+        {
+            "_id": "646565b40e43b5aafda1c6bf",
+            "question": "<b>A classic symptom of this disease is salty-tasting skin, and congenital bilateral absence of the vas deferens is a common finding in affected males. One major function of the protein implicated in this disease is secretion of bicarbonate from pancreatic duct cells, leading to pancreatic insufficiency and failure to thrive. Management for this disease may include (*)</b> chest percussion, which helps decrease the risk of opportunistic infection by microbes like Pseudomonas aeruginosa. Such microbes take advantage of decreased mucociliary function to colonize the lungs. The most common mutation causing this illness is deltaF508, which deletes a single phenylalanine from the epithelial chloride channel CFTR. For 10 points, identify this autosomal recessive disorder especially prevalent among Caucasian populations, characterized by an accumulation of thick, viscous mucus in the lungs.",
+            "answer": "<b><u>cystic fibrosis</u></b> [prompt on <b><u>CF</u></b>]",
+            "category": "Science",
+            "subcategory": "Biology",
+            "packet": {
+                "_id": "646565b40e43b5aafda1c6b4",
+                "name": "02",
+                "number": 2
+            },
+            "set": {
+                "_id": "646565b40e43b5aafda1c68a",
+                "name": "2011 Illinois Open",
+                "year": 2011,
+                "standard": true
+            },
+            "createdAt": "2023-05-17T23:39:32.587Z",
+            "updatedAt": "2023-05-17T23:40:03.347Z",
+            "difficulty": 10,
+            "number": 11,
+            "answer_sanitized": "cystic fibrosis [prompt on CF]",
+            "question_sanitized": "A classic symptom of this disease is salty-tasting skin, and congenital bilateral absence of the vas deferens is a common finding in affected males. One major function of the protein implicated in this disease is secretion of bicarbonate from pancreatic duct cells, leading to pancreatic insufficiency and failure to thrive. Management for this disease may include (*) chest percussion, which helps decrease the risk of opportunistic infection by microbes like Pseudomonas aeruginosa. Such microbes take advantage of decreased mucociliary function to colonize the lungs. The most common mutation causing this illness is deltaF508, which deletes a single phenylalanine from the epithelial chloride channel CFTR. For 10 points, identify this autosomal recessive disorder especially prevalent among Caucasian populations, characterized by an accumulation of thick, viscous mucus in the lungs."
+        },
+        {
+            "_id": "62d98019f67c8a6f6e0b1739",
+            "question": "<b>Plasma may escape their confinement in a magnetic field through one type of this process named for Bohm. Teorell modelled the “multicomponent” type of this process using a model of this process in which mobility multiplies Boltzmann’s constant and temperature. Two laws named for Adolf (*) </b>Fick describe this process, whose rate is inversely proportional to the square root of molar mass for gases according to Graham’s Law. For water, this process is called osmosis. For 10 points, name this process in which particles move from a region of higher concentration to one of lower concentration.",
+            "answer": "<b><u>diffusion</u></b>",
+            "subcategory": "Physics",
+            "category": "Science",
+            "packet": {
+                "_id": "62d98019f67c8a6f6e0b172c",
+                "name": "Finals",
+                "number": 13
+            },
+            "set": {
+                "_id": "62d98019f67c8a6f6e0b1683",
+                "name": "2021 DART",
+                "year": 2021,
+                "standard": true
+            },
+            "createdAt": "2022-07-21T16:34:33.741Z",
+            "updatedAt": "2024-11-03T16:14:03.387Z",
+            "difficulty": 4,
+            "number": 13,
+            "answer_sanitized": "diffusion",
+            "question_sanitized": "Plasma may escape their confinement in a magnetic field through one type of this process named for Bohm. Teorell modelled the \"multicomponent\" type of this process using a model of this process in which mobility multiplies Boltzmann's constant and temperature. Two laws named for Adolf (*) Fick describe this process, whose rate is inversely proportional to the square root of molar mass for gases according to Graham's Law. For water, this process is called osmosis. For 10 points, name this process in which particles move from a region of higher concentration to one of lower concentration."
+        },
+        {
+            "_id": "65286b197947fb17d9374ece",
+            "createdAt": "2023-10-12T21:54:33.119Z",
+            "difficulty": 8,
+            "packet": {
+                "_id": "65286b187947fb17d9374ec2",
+                "name": "05",
+                "number": 5
+            },
+            "set": {
+                "_id": "65286b177947fb17d9374e1d",
+                "name": "2023 COOT",
+                "year": 2023,
+                "standard": true
+            },
+            "question": "<b>It’s not siderite, but this mineral, belonging to the space group R·3·bar·c, forms a series with rhodochrosite and has perfect rhombo·hedral cleavage in three directions. A fibrous, efiuorescent variety of this mineral is known as lublinite or sometimes ‘moon milk’. A common example of paramorphy is the interconversion of aragonite and this mineral. Iceland (*)</b> spar is a transparent variety of this uniaxial mineral used in the construction of Nicol prisms. The ordinary refractive index of this material exceeds its extraordinary index by about 0.16, giving rise to ‘double refraction’. This mineral is harder than gypsum but softer than fiuorite, and it is the primary component of limestone. For 10 points, name this mineral that defines 3 on the Mohs hardness scale, composed of calcium carbonate.",
+            "answer": "<b><u> calcite</u></b>",
+            "updatedAt": "2023-10-12T21:54:33.119Z",
+            "category": "Science",
+            "subcategory": "Other Science",
+            "alternate_subcategory": "Earth Science",
+            "number": 12,
+            "answer_sanitized": " calcite",
+            "question_sanitized": "It's not siderite, but this mineral, belonging to the space group R3barc, forms a series with rhodochrosite and has perfect rhombohedral cleavage in three directions. A fibrous, efiuorescent variety of this mineral is known as lublinite or sometimes 'moon milk'. A common example of paramorphy is the interconversion of aragonite and this mineral. Iceland (*) spar is a transparent variety of this uniaxial mineral used in the construction of Nicol prisms. The ordinary refractive index of this material exceeds its extraordinary index by about 0.16, giving rise to 'double refraction'. This mineral is harder than gypsum but softer than fiuorite, and it is the primary component of limestone. For 10 points, name this mineral that defines 3 on the Mohs hardness scale, composed of calcium carbonate."
+        }
+    ]
+}
