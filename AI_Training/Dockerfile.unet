@@ -1,0 +1,24 @@
+FROM tensorflow/tensorflow:2.13.0-gpu
+
+WORKDIR /workspace
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 git \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    numpy==1.24.3 \
+    opencv-python==4.8.0.76 \
+    tqdm==4.66.1 \
+    efficientnet==1.1.1 \
+    segmentation-models==1.0.1 \
+    pillow==10.0.0
+
+ENV SM_FRAMEWORK=tf.keras
+ENV TF_CPP_MIN_LOG_LEVEL=2
+ENV PYTHONUNBUFFERED=1
+
+COPY unet_trainer.py /workspace/unet_trainer.py
+COPY cluster_orchestrator.py /workspace/cluster_orchestrator.py
+
+CMD ["python", "-c", "from unet_trainer import UNetConfig, train_unet, result_to_flat_row; import json; print(json.dumps(result_to_flat_row(train_unet(UNetConfig())), default=str))"]
