@@ -1,7 +1,7 @@
 import json
 import os
 import cv2
-from format_detection_dataset import bbox
+from roboflow_pipeline import bbox
 from random import randint
 
 def sanity_check_annotations(json_path):

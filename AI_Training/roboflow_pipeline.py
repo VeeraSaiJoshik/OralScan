@@ -2,6 +2,7 @@ import os
 import shutil
 from tqdm import tqdm
 import cv2
+import numpy as np
 from data_parsing import parseAnnotationDataRoboFlow, parseImageWiseDataRoboFlow
 from data_splitting import split_train_val_test, parseAnnotationData, parseImageWiseData
 from image_processor import place_image_on_black_canvas, resize_image, resize_image_tuple, segment_roi_from_image
@@ -324,17 +325,87 @@ def remove_bad_data(images: list[int]):
             os.remove("./detection_dataset/images/train/" + file_name)
             os.remove("./detection_dataset/labels/train/" + file_name.replace(".jpg", ".txt"))
 
+def resistant_contour_in_bbox(image, lesion_bbox: bbox, canvas_size: int = 512,
+                              min_area_ratio: float = 0.02,
+                              approx_epsilon_ratio: float = 0.005):
+    h, w = image.shape[:2]
+    x0 = max(0, int(lesion_bbox.top_left.x))
+    y0 = max(0, int(lesion_bbox.top_left.y))
+    x1 = min(w, int(lesion_bbox.bottom_right.x))
+    y1 = min(h, int(lesion_bbox.bottom_right.y))
+    if x1 - x0 < 3 or y1 - y0 < 3:
+        return None
+
+    roi = image[y0:y1, x0:x1]
+    if roi.ndim == 3:
+        lab = cv2.cvtColor(roi, cv2.COLOR_BGR2LAB)
+        l_channel = lab[:, :, 0]
+    else:
+        l_channel = roi
+
+    clahe = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8))
+    normalized = clahe.apply(l_channel)
+    smoothed = cv2.bilateralFilter(normalized, d=7, sigmaColor=50, sigmaSpace=50)
+
+    _, otsu = cv2.threshold(
+        smoothed, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU
+    )
+    adaptive = cv2.adaptiveThreshold(
+        smoothed, 255,
+        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY_INV,
+        blockSize=max(11, ((min(otsu.shape) // 8) | 1)),
+        C=4,
+    )
+    mask = cv2.bitwise_or(otsu, adaptive)
+
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel, iterations=1)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=2)
+
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not contours:
+        return None
+
+    roi_area = (x1 - x0) * (y1 - y0)
+    contours = [c for c in contours if cv2.contourArea(c) >= roi_area * min_area_ratio]
+    if not contours:
+        return None
+
+    cx_roi, cy_roi = (x1 - x0) / 2.0, (y1 - y0) / 2.0
+    def score(c):
+        area = cv2.contourArea(c)
+        m = cv2.moments(c)
+        if m["m00"] == 0:
+            return -1
+        cx = m["m10"] / m["m00"]; cy = m["m01"] / m["m00"]
+        dist = ((cx - cx_roi) ** 2 + (cy - cy_roi) ** 2) ** 0.5
+        return area / (1.0 + dist)
+    contour = max(contours, key=score)
+
+    epsilon = approx_epsilon_ratio * cv2.arcLength(contour, True)
+    contour = cv2.approxPolyDP(contour, epsilon, True).reshape(-1, 2)
+    if len(contour) < 3:
+        return None
+
+    contour = contour.astype(np.float32)
+    contour[:, 0] = (contour[:, 0] + x0) / canvas_size
+    contour[:, 1] = (contour[:, 1] + y0) / canvas_size
+    contour = np.clip(contour, 0.0, 1.0)
+    return contour
+
+
 def refactor_roboflow_annotations(folder: str):
     images = parseAnnotationDataRoboFlow(parseImageWiseDataRoboFlow(folder))
-    for image in tqdm(images) : 
+    for image in tqdm(images) :
         semgented_image = segment_roi_from_image(image)
-        
+
         x, y, width, height = image.annotations[0].bbox
         x = int(x)
         y = int(y)
         width = int(width)
         height = int(height)
-        
+
         cropped_image = place_image_on_black_canvas(
             resize_image(
                 semgented_image[y: y + height, x: x + width]
@@ -345,8 +416,8 @@ def refactor_roboflow_annotations(folder: str):
         image_annotaiton_output = ""
         lesions: list[bbox] = []
 
-        with open("./detection_dataset/labels/" + folder + "/" + image.image.replace(".jpg", ".txt"), mode = 'r') as file : 
-            for line in file : 
+        with open("./detection_dataset/labels/" + folder + "/" + image.image.replace(".jpg", ".txt"), mode = 'r') as file :
+            for line in file :
                 raw_coords = [float(n) for n in line.split(" ")[1:5]]
                 raw_coords[0] = raw_coords[0] - raw_coords[2]/2
                 raw_coords[1] = raw_coords[1] - raw_coords[3]/2
@@ -362,9 +433,9 @@ def refactor_roboflow_annotations(folder: str):
             bottom_right_y = cavity_bbox.top_right.y - cavity_bbox.bottom_right.y if(cavity_bbox.top_right.x < lesion_bbox.top_right.y) else lesion_bbox.bottom_right.y - cavity_bbox.top_right.y
 
             cropped_bbox = bbox([
-                top_left_x, 
-                top_left_y, 
-                bottom_right_x - top_left_x, 
+                top_left_x,
+                top_left_y,
+                bottom_right_x - top_left_x,
                 bottom_right_y - top_left_y
             ])
 
@@ -376,17 +447,28 @@ def refactor_roboflow_annotations(folder: str):
             if((512 - new_height) < (512 - new_width)):
                 shift = (512 - new_width)//2
                 cropped_bbox.shift_x(shift)
-            else : 
+            else :
                 shift = (512 - new_height)//2
                 cropped_bbox.shift_y(shift)
 
             cropped_bbox.clamp()
-            center = cropped_bbox.center()
-            
-            output = str(center[0]/512) + " " + str(center[1]/512) + " " + str(cropped_bbox.width/512) + " " + str(cropped_bbox.height/512)
-            image_annotaiton_output += "0 " + output + "\n"
-        
-        image_annotaiton_output = image_annotaiton_output[:-2]
+
+            polygon = resistant_contour_in_bbox(cropped_image, cropped_bbox)
+            if polygon is None:
+                center = cropped_bbox.center()
+                cx = center[0] / 512; cy = center[1] / 512
+                hw = (cropped_bbox.width / 512) / 2; hh = (cropped_bbox.height / 512) / 2
+                polygon = np.array([
+                    [cx - hw, cy - hh],
+                    [cx + hw, cy - hh],
+                    [cx + hw, cy + hh],
+                    [cx - hw, cy + hh],
+                ], dtype=np.float32)
+
+            flat = " ".join(f"{v:.6f}" for v in polygon.reshape(-1).tolist())
+            image_annotaiton_output += "0 " + flat + "\n"
+
+        image_annotaiton_output = image_annotaiton_output.rstrip("\n")
         with open("./detection_dataset/labels/" + folder + "/" + image.image.replace(".jpg", '.txt'), 'w') as file:
             file.write(image_annotaiton_output)
         cv2.imwrite("./detection_dataset/images/" + folder + "/" + image.image, cropped_image)
