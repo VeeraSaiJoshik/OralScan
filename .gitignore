@@ -34,8 +34,9 @@ wheels/
 pip-wheel-metadata/
 share/python-wheels/
 .installed.cfg
-lib/
-lib64/
+# Anchored to the root so Flutter source in Frontend/lib is not ignored
+/lib/
+/lib64/
 MANIFEST
 
 # Installer logs
