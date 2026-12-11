@@ -2,24 +2,22 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:oralscanv2/models/color_pallete.dart';
-import 'package:oralscanv2/models/diagnosis.dart';
-import 'package:oralscanv2/models/screen.dart';
-import 'package:oralscanv2/models/user.dart';
+import 'package:oralscanios/main.dart';
+import 'package:oralscanios/models/color_pallete.dart';
+import 'package:oralscanios/models/diagnosis.dart';
+import 'package:oralscanios/models/screen.dart';
+import 'package:oralscanios/models/user.dart';
 import 'package:intl/intl.dart';
-import 'package:oralscanv2/pages/account_screen.dart';
-import 'package:oralscanv2/pages/payment_screen.dart';
-import 'package:oralscanv2/pages/reports_screen.dart';
-import 'package:oralscanv2/pages/resources_screen.dart';
-import 'package:oralscanv2/widgets/bottom_nav_bar.dart';
-import 'package:oralscanv2/widgets/diagnosis_widget.dart';
-import 'package:oralscanv2/widgets/accuracy_bar.dart';
-import 'package:oralscanv2/widgets/colored_display.dart';
+import 'package:oralscanios/pages/account_screen.dart';
+import 'package:oralscanios/pages/payment_screen.dart';
+import 'package:oralscanios/pages/reports_screen.dart';
+import 'package:oralscanios/pages/resources_screen.dart';
+import 'package:oralscanios/widgets/bottom_nav_bar.dart';
+import 'package:oralscanios/widgets/diagnosis_widget.dart';
+import 'package:oralscanios/widgets/accuracy_bar.dart';
+import 'package:oralscanios/widgets/colored_display.dart';
 
 class HomeScreen extends StatefulWidget {
-  User user_meta_data;
-  HomeScreen({required this.user_meta_data});
-
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -35,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget getCurrentScreen() {
     if(currentScreen == Screen.Reports)
-      return ReportsScreen(user_meta_data: widget.user_meta_data);
+      return ReportsScreen(user_meta_data: user);
     if (currentScreen == Screen.Resources)
       return ResourcesScreen();
     if (currentScreen == Screen.Payment)
@@ -73,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          "Hey ${widget.user_meta_data.firstName}!", 
+                          "Hey ${user.firstName}!", 
                           style: GoogleFonts.notoSansLao(
                             fontSize: 30, 
                             height: 1.2,
@@ -92,8 +90,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(5),
-                            child: Image.network(
-                              widget.user_meta_data.photoUrl, 
+                            child: Image.asset(
+                              user.photoUrl, 
                               fit: BoxFit.cover,
                             ),
                           )

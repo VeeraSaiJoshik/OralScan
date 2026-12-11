@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:oralscanv2/models/color_pallete.dart';
-import 'package:oralscanv2/models/diagnosis.dart';
-import 'package:oralscanv2/widgets/accuracy_bar.dart';
-import 'package:oralscanv2/widgets/colored_display.dart';
+import 'package:oralscanios/models/color_pallete.dart';
+import 'package:oralscanios/models/diagnosis.dart';
+import 'package:oralscanios/widgets/accuracy_bar.dart';
+import 'package:oralscanios/widgets/colored_display.dart';
 
 class DiagnosisWidget extends StatefulWidget {
   Diagnosis metaData;
   
-  DiagnosisWidget({required this.metaData});
+  DiagnosisWidget({super.key, required this.metaData});
 
   @override
   State<DiagnosisWidget> createState() => _DiagnosisWidgetState();
@@ -44,8 +44,10 @@ class _DiagnosisWidgetState extends State<DiagnosisWidget> {
               )
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: Image.network(
+              child: widget.metaData.inputImageURL == "" ? Image.memory(
+                widget.metaData.inputImage!, 
+                fit: BoxFit.cover,
+              ) : Image.asset(
                 widget.metaData.inputImageURL, 
                 fit: BoxFit.cover,
               ),
@@ -69,7 +71,7 @@ class _DiagnosisWidgetState extends State<DiagnosisWidget> {
                 SizedBox(height: 1),
                 Row(
                   children: [
-                    AccuracyBar(width: 210, height: 10, accuracy: widget.metaData.confidence, progress_bar_color: green,),
+                    AccuracyBar(width: 169, height: 10, accuracy: widget.metaData.confidence, progress_bar_color: green,),
                     SizedBox(
                       width: 5,
                     ),
@@ -90,7 +92,7 @@ class _DiagnosisWidgetState extends State<DiagnosisWidget> {
                       child: ColoredDisplay(
                         color: green,
                         text: "Benign",
-                        count: 2
+                        count: widget.metaData.benignLesions
                       )
                     ),
                     SizedBox(width: 5,),
@@ -98,7 +100,7 @@ class _DiagnosisWidgetState extends State<DiagnosisWidget> {
                       child: ColoredDisplay(
                         color: orange,
                         text: "Opmd",
-                        count: 2
+                        count: widget.metaData.opmdLesions
                       )
                     ),
                     SizedBox(width: 5,),
@@ -106,7 +108,7 @@ class _DiagnosisWidgetState extends State<DiagnosisWidget> {
                       child: ColoredDisplay(
                         color: red,
                         text: "Cancer",
-                        count: 2
+                        count: widget.metaData.cancerousLesions
                       )
                     ),
                   ],

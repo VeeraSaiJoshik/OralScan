@@ -1,4 +1,4 @@
-package com.example.oralscanv2
+package com.example.oralscanios
 
 import io.flutter.embedding.android.FlutterActivity
 

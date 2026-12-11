@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:oralscanv2/models/color_pallete.dart';
-import 'package:oralscanv2/models/screen.dart';
-import 'package:oralscanv2/pages/camera_screen.dart';
+import 'package:oralscanios/models/color_pallete.dart';
+import 'package:oralscanios/models/screen.dart';
+import 'package:oralscanios/pages/camera_screen.dart';
 
 class CustomBottomNavigationBar extends StatefulWidget {
   Screen currentScreen;
   Function changeScreen;
-  CustomBottomNavigationBar({required this.currentScreen, required this.changeScreen});
+  CustomBottomNavigationBar({super.key, required this.currentScreen, required this.changeScreen});
 
   @override
   State<CustomBottomNavigationBar> createState() => _CustomBottomNavigationBarState();
@@ -100,7 +100,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
 class FloatingButton extends StatelessWidget {
   double size;
   double border;
-  FloatingButton({
+  FloatingButton({super.key, 
     required this.size, 
     required this.border
   });
@@ -142,7 +142,7 @@ class PageIcon extends StatefulWidget {
   String image;
   String title;
   bool selected;
-  PageIcon({required this.title, required this.image,this.selected = true});
+  PageIcon({super.key, required this.title, required this.image,this.selected = true});
 
   @override
   State<PageIcon> createState() => _PageIconState();
@@ -154,10 +154,10 @@ class _PageIconState extends State<PageIcon> {
     return Container(
       child: Column(
         children: [
-          Container(
+          SizedBox(
             height: 30,
             child: ImageIcon(
-              AssetImage("assets/images/" + widget.image + ".png"), 
+              AssetImage("assets/images/${widget.image}.png"), 
               color: !widget.selected ? background_color : Color(0xff192A51),
             ),
           ),

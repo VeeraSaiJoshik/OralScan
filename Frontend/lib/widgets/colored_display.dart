@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:oralscanv2/models/color_pallete.dart';
+import 'package:oralscanios/models/color_pallete.dart';
 
 class ColoredDisplay extends StatelessWidget {
   Color color;
   String text;
   int count;
 
-  ColoredDisplay({
+  ColoredDisplay({super.key, 
     required this.color,
     required this.text, 
     required this.count,

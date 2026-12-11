@@ -1,4 +1,4 @@
-import 'package:oralscanv2/models/diagnosis.dart';
+import 'package:oralscanios/models/diagnosis.dart';
 
 class User {
   String firstName;
