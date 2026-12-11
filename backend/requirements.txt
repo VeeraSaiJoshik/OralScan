@@ -1,0 +1,12 @@
+# Inference server (server.py, roi_segmentation.py)
+flask
+flask-socketio
+zeroconf
+opencv-python
+numpy
+tensorflow
+keras>=3.8        # the ROI model was saved with Keras 3.8.0
+
+# Test client and data models (main.py, models.py)
+requests
+pydantic
