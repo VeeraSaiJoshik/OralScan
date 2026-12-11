@@ -18,6 +18,17 @@
 | Model architecture and weight status | [`weights/`](./weights) |
 | Training code and datasets | [`AI_Training/`](./AI_Training) |
 | Mobile app | [`Frontend/`](./Frontend) |
+| Media coverage and awards | [`media_coverage/`](./media_coverage) |
+
+---
+
+## Recognition
+
+- **Regeneron ISEF 2025:** Third Award, Translational Medical Science ([awards list](https://www.societyforscience.org/press-release/regeneron-isef-2025-full-awards/)), with Ronak Pai
+- **Samsung Solve for Tomorrow 2024-2025:** National Winner and Employee Choice Winner for Bentonville West High School ([announcement](https://news.samsung.com/us/gen-z-alpha-innovators-take-center-stage-samsung-awards-300k-national-winners-15th-annual-solve-for-tomorrow-stem-competition/)), with Ronak Pai and LalitAditya Kameshwaran
+- **Congressional Record:** recognized by Sen. John Boozman, May 22, 2025 ([statement](https://www.govinfo.gov/content/pkg/CREC-2025-05-22/html/CREC-2025-05-22-pt1-PgS3111-4.htm))
+
+Press, video and official links are in [`media_coverage/`](./media_coverage).
 
 ---
 
@@ -193,6 +204,8 @@ OralScan/
 ├── Frontend/                     # Flutter mobile app
 │   ├── README.md                 # Setup and prototype status
 │   └── lib/                      # models/, pages/, widgets/
+│
+├── media_coverage/               # Press, awards and official links
 │
 ├── graphs/                       # Plotting scripts
 │   └── output/                   # Rendered graphs
