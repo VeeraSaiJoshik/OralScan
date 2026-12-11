@@ -1,6 +1,6 @@
 # Datasets
 
-The images are not in this repository. They are clinical photos owned by other groups, so request them from the source. Expected location: `AI_Training/datasets/`, which is ignored by git.
+The full datasets are not in this repository. They are clinical photos owned by other groups, so request them from the source. A few sample images do appear: in saved notebook outputs, in the paper and poster, as test inputs in `backend/`, and as demo reports in the app (Peradeniya images C-4-7-4, C-9-7-2 and C-10-6-2). Expected location: `AI_Training/datasets/`, which is ignored by git.
 
 | Dataset | Local folder | Local contents | Source and terms |
 |---|---|---|---|

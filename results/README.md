@@ -17,7 +17,7 @@ The ISEF poster and the [official ISEF abstract](https://abstracts.societyforsci
 
 ### Recomputed from the confusion matrices
 
-Calculated from the counts printed in the paper's figures, with class 0 (cancerous in the preprocessing notebook) as the positive class. That choice reproduces the paper's reported scores, except that multimodal precision comes out at 84%, not 86%.
+Calculated from the counts printed in the paper's figures, with class 0 (cancerous in the preprocessing notebook) as the positive class. That choice is consistent with the paper's reported scores, except that multimodal precision comes out at 84%, not 86%. This only checks the arithmetic; the predictions behind the matrices are not in this repository.
 
 | Model | Images | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|---|
