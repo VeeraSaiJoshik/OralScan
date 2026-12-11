@@ -13,6 +13,11 @@
 |---|---|
 | Research Paper (Preprint) | [`Research Paper Preprint.pdf`](./Research%20Paper%20Preprint.pdf) |
 | ISEF Poster | [`poster.pdf`](./poster.pdf) |
+| Results, figures and training logs | [`results/`](./results) |
+| Graphs | [`graphs/`](./graphs) |
+| Model architecture and weight status | [`weights/`](./weights) |
+| Training code and datasets | [`AI_Training/`](./AI_Training) |
+| Mobile app | [`Frontend/`](./Frontend) |
 
 ---
 
@@ -33,6 +38,12 @@ OralScan addresses this gap with a **5-stage, multi-modal computer vision pipeli
 | Cancer classification — image only | F1 | 74% |
 | Cancer classification — multi-modal | F1 | **82%** (+11% over single-modal) |
 | Cancer stage classification | Precision | **83%** / AUC 0.88 |
+
+These are the scores reported in the paper. See [`results/`](./results) for figures, logs, recomputed metrics and caveats.
+
+### What runs today
+
+The repository contains the app, a server that runs oral cavity (ROI) segmentation, and the segmentation training code. It does not contain trained weights or code for the classification and stage models. In the app, the confidence value and lesion counts for new scans are placeholders. OralScan is a research prototype, not a medical device.
 
 ---
 
@@ -163,63 +174,49 @@ All images were resized to **512×512** (black-padding to preserve aspect ratio)
 ## Project Structure
 
 ```
-ISEF-Oral-Scan/
-├── Research Paper Preprint.pdf   # Full research paper
-├── poster.pdf                    # ISEF competition poster
+OralScan/
+├── Research Paper Preprint.pdf
+├── poster.pdf
 │
-├── backend/                      # Python AI inference server
+├── AI_Training/                  # Training notebooks and scripts
+│   ├── README.md                 # What each file does
+│   └── DATASETS.md               # Dataset sources, terms and layout
+│
+├── backend/                      # Python inference server
+│   ├── server.py                 # Flask-SocketIO server used by the app
 │   ├── roi_segmentation.py       # Image formatting + U-Net inference
-│   ├── feature_matching.py       # Experimental ORB feature matching (research tool)
 │   ├── models.py                 # Pydantic data models (MetaData, QueueObject)
-│   ├── worker.py                 # Background inference worker
-│   ├── main.py                   # Test client / API entry point
-│   └── roi_segmentation.h5       # Trained ROI segmentation model weights
+│   ├── main.py                   # Test client for a planned /diagnosis endpoint
+│   ├── worker.py                 # Empty placeholder for a queue worker
+│   └── requirements.txt
 │
-├── Frontend/                     # Flutter cross-platform mobile app
-│   ├── lib/
-│   │   ├── main.dart             # App entry point
-│   │   ├── models/
-│   │   │   ├── diagnosis.dart    # Diagnosis result model
-│   │   │   ├── user.dart         # User profile model
-│   │   │   ├── color_pallete.dart
-│   │   │   └── screen.dart       # Navigation state enum
-│   │   ├── pages/
-│   │   │   ├── home_screen.dart        # Root shell with bottom nav
-│   │   │   ├── camera_screen.dart      # Intraoral image capture
-│   │   │   ├── meta_data.dart          # Risk factor input + diagnosis submission
-│   │   │   ├── reports_screen.dart     # List of past diagnoses
-│   │   │   ├── report_screen.dart      # Detailed diagnosis result (cancerous)
-│   │   │   ├── report_screen_benign.dart # Diagnosis result (benign)
-│   │   │   ├── resources_screen.dart   # Educational resources
-│   │   │   ├── payment_screen.dart     # Subscription / payment
-│   │   │   └── account_screen.dart     # User profile
-│   │   └── widgets/
-│   │       ├── bottom_nav_bar.dart
-│   │       ├── diagnosis_widget.dart
-│   │       ├── accuracy_bar.dart
-│   │       ├── colored_display.dart
-│   │       └── image_carousel.dart
-│   └── pubspec.yaml
+├── Frontend/                     # Flutter mobile app
+│   ├── README.md                 # Setup and prototype status
+│   └── lib/                      # models/, pages/, widgets/
 │
-├── graphs/                       # Dataset visualization scripts
-│   ├── bar_graph.py
-│   └── pie_chart.py
+├── graphs/                       # Plotting scripts
+│   └── output/                   # Rendered graphs
 │
-└── AI_Training/                  # Model training notebooks / scripts
+├── results/
+│   ├── figures/                  # From the paper and notebooks
+│   ├── training_logs/            # Per-epoch metrics
+│   └── dataset_summary.csv
+│
+└── weights/                      # Model architecture, training config, weight status
 ```
 
 ---
 
 ## Mobile Application
 
-The Flutter app targets **iOS, Android, Web, macOS, Windows, and Linux** from a single codebase. All heavy computation runs on the cloud backend, so the app has no GPU or hardware requirements.
+The Flutter app is built for **iOS and Android**, with project files for web, macOS, Windows and Linux. All heavy computation runs on the backend, so the app has no GPU or hardware requirements.
 
 ### User Flow
 
 1. **Reports Screen** — dashboard showing past diagnosis history with date, confidence score, and lesion counts (cancerous / OPMD / benign).
 2. **Camera Screen** — capture one or more intraoral photographs using the device camera (front/back toggle). An in-app guide explains correct scan technique.
 3. **Metadata Screen** — review captured images and enter patient risk factors (gender, age 18–100, smoking, alcohol, betel quid). Tapping **Diagnose** base64-encodes the image and emits it to the backend over a WebSocket.
-4. **Report Screen** — displays the diagnosis result: segmented oral cavity image, lesion breakdown, and confidence level.
+4. **Report Screen** — shows the segmented oral cavity, the highlighted overlay, and a confidence value (a placeholder for now).
 5. **Resources Screen** — educational content about oral cancer.
 6. **Account / Payment Screens** — user profile and subscription management.
 
@@ -229,9 +226,9 @@ The Flutter app targets **iOS, Android, Web, macOS, Windows, and Linux** from a 
 |---|---|---|
 | `camera` | ^0.11.1 | Device camera access |
 | `socket_io_client` | ^3.1.1 | Real-time WebSocket communication with backend |
-| `google_fonts` | ^6.2.1 | Typography |
+| `google_fonts` | ^6.3.2 | Typography |
 | `intl` | ^0.20.2 | Date formatting |
-| `image_gallery_saver` | ^2.0.3 | Save images to device gallery |
+| `url_launcher` | ^6.1.12 | Open resource links |
 
 ### Running the Frontend
 
@@ -245,7 +242,13 @@ flutter run
 
 ## Backend
 
-The Python backend receives images and metadata from the mobile app over **Socket.IO**, runs the full AI pipeline, and returns results in real time.
+The Python backend receives images from the mobile app over **Socket.IO**, runs ROI segmentation, and returns the result. The other pipeline stages are not connected to it yet.
+
+```bash
+cd backend
+pip install -r requirements.txt
+python server.py   # port 8080; needs roi_segmentation.h5, see ../weights
+```
 
 ### Communication Protocol
 
@@ -256,14 +259,22 @@ The Python backend receives images and metadata from the mobile app over **Socke
 }
 ```
 
-**WebSocket event: `segmented_image` (server → client)**
+**WebSocket event: `segmented_images` (server → client)**
 ```json
 {
-  "image": "<base64-encoded segmented PNG>"
+  "cropped_image": "<base64-encoded PNG of the oral cavity>",
+  "highlighted_image": "<base64-encoded PNG with overlay>"
 }
 ```
 
-**REST endpoint: `POST /diagnosis`**
+**WebSocket event: `error` (server → client)**
+```json
+{
+  "message": "No mouth found or image too saturated"
+}
+```
+
+**Planned REST endpoint: `POST /diagnosis`** (used by the test client `main.py`; no server code yet)
 ```json
 {
   "image_sha256": "<base64-encoded PNG>",
@@ -281,10 +292,10 @@ The Python backend receives images and metadata from the mobile app over **Socke
 
 | File | Role |
 |---|---|
-| `roi_segmentation.py` | Formats image to 512×512 on a black canvas; loads `roi_segmentation.h5`; runs U-Net prediction; returns binary segmentation mask |
+| `roi_segmentation.py` | Formats image to 512×512 on a black canvas; loads `roi_segmentation.h5`; runs U-Net prediction; returns the cropped oral cavity and a highlighted overlay |
+| `server.py` | Flask-SocketIO server on port 8080, advertised on the local network over mDNS |
 | `models.py` | `MetaData` and `QueueObject` Pydantic models for serialization |
-| `worker.py` | Background worker that pulls jobs from a queue and dispatches inference |
-| `feature_matching.py` | Experimental ORB-based feature matching script (research/development tool, not part of the live pipeline) |
+| `worker.py` | Empty placeholder for a queue worker |
 
 ### Backend Dependencies
 
