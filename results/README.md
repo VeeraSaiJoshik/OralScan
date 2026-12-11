@@ -13,7 +13,7 @@ Every file here says where it came from. "Paper" means `Research Paper Preprint.
 | Cancer classification, multimodal | F1 82%, precision 86% | [confusion matrix](figures/paper/multimodal_classifier_confusion_matrix.png), [loss](figures/paper/multimodal_classifier_loss.png), [comparison by input type](figures/paper/modality_comparison_f1.png) |
 | Cancer stage | Precision 83%, AUC 0.88 | [curves, ROC and confusion matrix](figures/paper/stage_classifier_results.png) |
 
-The ISEF poster reports a different set of values: 97 (ROI), 93 (lesion), 91 (cancer) and 84 (stage) F1.
+The ISEF poster and the [official ISEF abstract](https://abstracts.societyforscience.org/Home/FullAbstract?ProjectId=26597) report a different set of F1 scores: 97% (ROI), 93% (lesion), 91% (cancer) and 84% (stage).
 
 ### Recomputed from the confusion matrices
 
