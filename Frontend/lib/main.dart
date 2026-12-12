@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:oralscanv2/models/diagnosis.dart';
-import 'package:oralscanv2/models/user.dart';
-import 'package:oralscanv2/pages/home_screen.dart';
+import 'package:oralscanios/models/diagnosis.dart';
+import 'package:oralscanios/models/user.dart';
+import 'package:oralscanios/pages/home_screen.dart';
 import 'package:camera/camera.dart';
 
 late List<CameraDescription> cameras;
+late User user;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,31 +14,49 @@ void main() async {
 }
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    user = User(
+          firstName: "Veera",
+          lastName: "User",
+          photoUrl: "./assets/images/pfp.png", 
+          diagnoses: [
+            Diagnosis(
+              date: DateTime.now().subtract(Duration(days: 1)),
+              confidence: 82,
+              cancerousLesions: 0,
+              opmdLesions: 1,
+              benignLesions: 0, 
+              inputImageURL: "./assets/images/image_3.png", 
+              lesionAddress: "oralcavity.png"
+            ), 
+            Diagnosis(
+              date: DateTime.now().subtract(Duration(days: 3)),
+              confidence: 82,
+              cancerousLesions: 0,
+              opmdLesions: 1,
+              benignLesions: 0, 
+              inputImageURL: "./assets/images/image_1.png",
+              lesionAddress: "oralcavity2.png"
+            ), 
+            Diagnosis(
+              date: DateTime.now().subtract(Duration(days: 6)),
+              confidence: 88,
+              cancerousLesions: 0,
+              opmdLesions: 2,
+              benignLesions: 0, 
+              inputImageURL: "./assets/images/image_2.png", 
+              lesionAddress: "oralcavity3.png"
+            )
+          ]
+        );
     return MaterialApp(
       title: 'OralScan',
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(
-        user_meta_data: User(
-          firstName: "Veera",
-          lastName: "User",
-          photoUrl: "https://t4.ftcdn.net/jpg/00/88/53/89/360_F_88538986_5Bi4eJ667pocsO3BIlbN4fHKz8yUFSuA.jpg", 
-          diagnoses: [
-            Diagnosis(
-              date: DateTime.now(),
-              confidence: 82,
-              cancerousLesions: 1,
-              opmdLesions: 6,
-              benignLesions: 15, 
-              inputImageURL: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZexyGufK2GVbibuyrwb_gr25j406Nvez4aQ&s"
-            )
-          ]
-        ),
-      )
+      home: HomeScreen()
     );
   }
 }

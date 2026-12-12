@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:oralscanv2/models/color_pallete.dart';
+import 'package:oralscanios/models/color_pallete.dart';
 
 class ImageCarousel extends StatefulWidget {
   final List<File> images;
@@ -8,18 +8,18 @@ class ImageCarousel extends StatefulWidget {
   final double height;
 
   const ImageCarousel({
-    Key? key,
+    super.key,
     required this.images,
     required this.width,
     required this.height,
-  }) : super(key: key);
+  });
 
   @override
   _ImageCarouselState createState() => _ImageCarouselState();
 }
 
 class _ImageCarouselState extends State<ImageCarousel> {
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
   int _currentPage = 0;
 
   @override

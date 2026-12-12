@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:oralscanv2/models/color_pallete.dart';
+import 'package:oralscanios/models/color_pallete.dart';
 
 class ReportScreen extends StatefulWidget {
-  const ReportScreen({super.key});
+  String report;
+  ReportScreen(this.report);
 
   @override
   State<ReportScreen> createState() => _ReportScreenState();
@@ -46,9 +47,7 @@ class _ReportScreenState extends State<ReportScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(
-                    width: 70,
-                  ), 
+                  Expanded(child: SizedBox(),),
                   Text(
                     "Report",
                     style: GoogleFonts.notoSansLao(
@@ -58,16 +57,19 @@ class _ReportScreenState extends State<ReportScreen> {
                       fontWeight: FontWeight.w700, 
                       color: primary_black, 
                     ),
-                  )
+                  ), 
+                  Expanded(child: SizedBox()),
+                  SizedBox(width: 55, height: 55,),
+                  SizedBox(width: 10,)
                 ],
               ), 
               SizedBox(
                 height: 15,
               ), 
-              Container(
+              SizedBox(
                 width: width * 0.55,
                 child: Image.asset(
-                  "assets/images/oralcavity.png", 
+                  "assets/images/" + widget.report, 
                   fit: BoxFit.fitWidth,
                 ),
               ),
@@ -90,10 +92,10 @@ class _ReportScreenState extends State<ReportScreen> {
                 ],
               ), 
               SizedBox(height: 10,),
-              Container(
+              SizedBox(
                 width: width * 0.9, 
                 child: Image.asset(
-                  "assets/images/leukoplakia.png", 
+                  "assets/images/" + widget.report.replaceAll(".png", "_diagnosis.png"), 
                   fit: BoxFit.fitWidth,
                 ),
               )

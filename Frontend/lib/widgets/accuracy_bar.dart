@@ -5,7 +5,7 @@ class AccuracyBar extends StatefulWidget {
   double height;
   int accuracy;
   Color progress_bar_color;
-  AccuracyBar({
+  AccuracyBar({super.key, 
     required this.width, 
     required this.height,
     required this.accuracy, 

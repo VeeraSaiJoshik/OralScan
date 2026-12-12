@@ -1,16 +1,17 @@
 import 'dart:typed_data';
 
 import 'package:google_fonts/google_fonts.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
-import "package:oralscanv2/main.dart";
+import "package:oralscanios/main.dart";
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'dart:io';
 
-import 'package:oralscanv2/models/color_pallete.dart';
-import 'package:oralscanv2/pages/meta_data.dart';
+import 'package:oralscanios/models/color_pallete.dart';
+import 'package:oralscanios/pages/meta_data.dart';
 
 class CameraScreen extends StatefulWidget {
+  const CameraScreen({super.key});
+
   @override
   _CameraScreenState createState() => _CameraScreenState();
 }
@@ -19,7 +20,7 @@ class _CameraScreenState extends State<CameraScreen> {
   CameraController? controller;
   List<File> capturedImages = [];
 
-  int _cameraIndex = 0; // 0 for back, 1 for front
+   int _cameraIndex = 0; // 0 for back, 1 for front
 
   void _switchCamera() async {
     if (cameras.isEmpty) return; // Ensure cameras are available
@@ -43,7 +44,6 @@ class _CameraScreenState extends State<CameraScreen> {
     });
   }
 
-
   @override
   void initState() {
     super.initState();
@@ -52,8 +52,9 @@ class _CameraScreenState extends State<CameraScreen> {
       ResolutionPreset.high,
     );
 
-    controller?.initialize().then((_) {
+    controller?.initialize().then((_) async {
       if (!mounted) return;
+      await controller!.setFlashMode(FlashMode.torch); // 🔦 Turn on flash
       setState(() {});
     });
   }
@@ -90,25 +91,6 @@ class _CameraScreenState extends State<CameraScreen> {
         children: [
           CameraPreview(controller!), // full camera preview
           // Bottom Panel
-          Positioned(
-            bottom: 158,
-            child: Container(
-              width: width,
-              height: 80,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    primary_blue.withOpacity(0.0), // fully opaque at the top
-                    primary_blue.withOpacity(
-                      1.0,
-                    ), // fully transparent at the bottom
-                  ],
-                ),
-              ),
-            ),
-          ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -181,7 +163,7 @@ class _CameraScreenState extends State<CameraScreen> {
           Positioned(
             left: 20,
             top: 50,
-            child: Container(
+            child: SizedBox(
               width: width,
               child: Row(
                 children: [
@@ -234,6 +216,7 @@ class _CameraScreenState extends State<CameraScreen> {
               ),
             ),
           ),
+          
           Positioned(
             bottom: 32.5,
             left: 25,

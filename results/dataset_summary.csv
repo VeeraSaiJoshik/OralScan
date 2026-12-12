@@ -1,0 +1,8 @@
+group,label,count,total
+image_class,OPMD,1394,3000
+image_class,Benign,748,3000
+image_class,Healthy,729,3000
+image_class,Oral cancer (OCA),129,3000
+patient_risk_factor,Betel quid chewing,259,714
+patient_risk_factor,Smoking,78,714
+patient_risk_factor,Alcohol,61,714
